@@ -22,25 +22,40 @@ export async function GET() {
       },
     });
 
+    // const [response] = await analyticsDataClient.runReport({
+    //   property: `properties/${propertyId}`,
+    //   dateRanges: [
+    //     {
+    //       startDate: "30daysAgo",
+    //       endDate: "today",
+    //     },
+    //   ],
+    //   metrics: [
+    //     {
+    //       name: "totalUsers",
+    //     },
+    //   ],
+    // });
+
+    // const totalUsers = response.rows?.[0]?.metricValues?.[0]?.value ?? "0";
+
+    // return NextResponse.json({
+    //   totalUsers: Number(totalUsers),
+    // });
     const [response] = await analyticsDataClient.runReport({
       property: `properties/${propertyId}`,
-      dateRanges: [
-        {
-          startDate: "30daysAgo",
-          endDate: "today",
-        },
-      ],
+      dateRanges: [{ startDate: "2026-10-01", endDate: "today" }],
       metrics: [
-        {
-          name: "totalUsers",
-        },
+        { name: "totalUsers" }, // unique visitors
+        { name: "sessions" }, // total visits
       ],
     });
 
-    const totalUsers = response.rows?.[0]?.metricValues?.[0]?.value ?? "0";
+    const values = response.rows?.[0]?.metricValues;
 
     return NextResponse.json({
-      totalUsers: Number(totalUsers),
+      totalUsers: Number(values?.[0]?.value ?? 0),
+      totalVisits: Number(values?.[1]?.value ?? 0),
     });
   } catch (error: any) {
     return NextResponse.json(
