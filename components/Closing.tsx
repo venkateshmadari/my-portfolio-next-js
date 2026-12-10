@@ -1,3 +1,4 @@
+import Image from "next/image";
 import LetsTalk from "./LetsTalk";
 import LocationTime from "./LocationTime";
 import Section from "./Section";
@@ -14,14 +15,28 @@ export default function Closing() {
           <LetsTalk />
         </div>
       </Section>
-      <footer className="border-b border-white/10 py-10 text-center text-xs font-medium leading-relaxed ">
-        <p>
-          Designed & Developed by <b className="text-white">Venkatesh Madari</b>
-        </p>
-        <p className="mt-1 text-xs text-neutral-400">
-          © 2026 All rights reserved.
-        </p>
-        <LocationTime />
+      <footer className="border-b border-white/10 pt-5 text-center text-xs font-medium leading-relaxed">
+        <div className="relative w-full">
+          <Image
+            className="block h-auto w-full object-contain"
+            src="/footer-image.png"
+            alt="Venkatesh Madari Logo"
+            width={720}
+            height={300}
+            priority
+          />
+
+          <div className="absolute left-1/2 top-0 w-full -translate-x-1/2 pt-4">
+            <p>
+              Designed & Developed by{" "}
+              <b className="text-white">Venkatesh Madari</b>
+            </p>
+            <p className="mt-1 text-xs text-neutral-400">
+              © 2026 All rights reserved.
+            </p>
+            <LocationTime />
+          </div>
+        </div>
       </footer>
     </div>
   );
