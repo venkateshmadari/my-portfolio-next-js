@@ -11,10 +11,10 @@ export default function VisitorCounter() {
   useEffect(() => {
     async function fetchVisitors() {
       try {
-        const { data } = await axios.get<{ totalUsers: number, sessions:number }>(
+        const { data } = await axios.get<{ totalUsers: number, totalVisits:number }>(
           "/api/visitors",
         );
-        setVisitors(data.sessions);
+        setVisitors(data.totalVisits);
       } catch (err) {
         console.error("Failed to load visitor count:", err);
         setError(true);
