@@ -28,7 +28,8 @@ section {
   scroll-margin-top: 2.75rem;
 }
 @theme {
-  --color-primary: #00bc7d;
+  /* --color-primary: #00bc7d; */
+    --color-primary: #BFA1E7;
 }
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
